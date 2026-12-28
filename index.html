@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crónicas de Eldoria</title>
+  <style>
+    :root{--ink:#d9cbb1;--gold:#c69b5b;--red:#8f3f32;--bg:#11110f;--panel:#1a1915;--line:#3a3529}
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at 50% 20%,#242219 0,#171712 38%,#0b0b09 100%);color:var(--ink);font-family:Georgia,'Times New Roman',serif;min-height:100vh}
+    button,input{font:inherit} button{cursor:pointer}.shell{max-width:1420px;margin:auto;min-height:100vh;padding:24px 28px 20px}
+    header{height:78px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:14px}.sigil{width:46px;height:46px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:25px;box-shadow:0 0 25px #c69b5b18}.brand h1{font-size:23px;letter-spacing:3px;margin:0;font-weight:500}.brand small{display:block;color:#817761;font-size:10px;letter-spacing:4px;margin-top:5px}.top-actions{display:flex;gap:8px}.icon-btn{height:38px;min-width:38px;border:1px solid var(--line);background:#171713;color:#9d927b;border-radius:3px}.icon-btn:hover{border-color:var(--gold);color:var(--gold)}
+    main{display:grid;grid-template-columns:230px minmax(0,1fr) 230px;gap:20px;padding-top:20px}.panel{border:1px solid var(--line);background:rgba(24,23,19,.78);border-radius:3px}.left,.right{padding:18px}.section-title{color:var(--gold);font-size:10px;letter-spacing:3px;text-transform:uppercase;border-bottom:1px solid var(--line);padding-bottom:10px;margin:0 0 14px}.portrait{height:150px;border:1px solid #4b4332;overflow:hidden;position:relative;background:linear-gradient(150deg,#2b2a21,#151511)}.portrait:before{content:'◆';position:absolute;inset:0;display:grid;place-items:center;font-size:92px;color:#8d7957;text-shadow:0 10px 30px #000}.portrait:after{content:'ELARA';position:absolute;bottom:10px;left:0;right:0;text-align:center;letter-spacing:5px;font-size:12px}.level{text-align:center;margin:12px 0 17px;font-size:11px;color:#92896f}.stat-row{display:flex;justify-content:space-between;align-items:center;margin:9px 0;font-size:13px}.stat-row span:last-child{color:#ad9a74}.bar{height:3px;background:#302e25;margin-top:5px}.bar i{display:block;height:100%;background:var(--red)}.bar.xp i{background:var(--gold)}
+    .center{min-width:0}.chapter-head{height:58px;border:1px solid var(--line);border-bottom:0;display:flex;align-items:center;padding:0 20px;justify-content:space-between;background:#1b1a16}.chapter-head h2{font-size:14px;letter-spacing:2px;margin:0;font-weight:500}.chapter-head span{font-size:10px;color:#827961}.story{height:510px;overflow:auto;padding:23px 30px;border:1px solid var(--line);background:linear-gradient(rgba(27,26,21,.94),rgba(27,26,21,.94));scrollbar-width:thin}.story::-webkit-scrollbar{width:5px}.story::-webkit-scrollbar-thumb{background:#4b4638}.entry{margin-bottom:20px}.entry.dm{border-left:2px solid var(--gold);padding:4px 0 4px 18px}.speaker{color:var(--gold);font-size:9px;letter-spacing:3px;text-transform:uppercase;margin-bottom:8px}.entry p{line-height:1.75;font-size:15px;margin:0;color:#d4cbb8}.entry.player{padding:10px 14px;background:#201f19;border-left:2px solid #69604c}.entry.player p{color:#aca18a;font-style:italic}.roll{display:inline-flex;align-items:center;gap:9px;border:1px solid #514938;padding:7px 10px;margin-top:12px;color:#bfb091;font-size:12px}.die{color:var(--gold);font-size:17px}.roll.fail{border-color:#6c392f}.roll.fail .die{color:#b16b5d}.suggestions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px 0}.suggestion{min-height:49px;border:1px solid var(--line);background:#191915;color:#b0a78f;text-align:left;padding:8px 10px;font-size:12px;line-height:1.25}.suggestion:hover{border-color:#9c8152;color:#d6c9a9}.suggestion b{color:var(--gold);display:block;font-size:9px;margin-bottom:4px}.input-wrap{display:flex;border:1px solid var(--line);height:58px;background:#171713}.input-wrap input{flex:1;min-width:0;border:0;background:transparent;color:#dfd5bf;padding:0 16px;outline:none}.input-wrap input::placeholder{color:#686252}.send{width:58px;border:0;border-left:1px solid var(--line);background:#1d1c17;color:var(--gold);font-size:20px}.send:hover{background:#242219}
+    .trait{padding:11px 0;border-bottom:1px solid #302e25}.trait:last-child{border:0}.trait-name{display:flex;justify-content:space-between;font-size:12px}.trait-name span:last-child{color:var(--gold)}.inventory{display:grid;grid-template-columns:1fr 1fr;gap:7px}.item{height:54px;border:1px solid #39362c;display:grid;place-items:center;text-align:center;font-size:10px;color:#948d79}.item i{display:block;font-size:19px;color:#b19a71;font-style:normal}.quest{font-size:12px;line-height:1.5;color:#aaa18b}.quest b{color:#d1bc91}.quest p{border-left:1px solid #62583e;padding-left:9px}.dicebox{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:12px}.dicebox button{height:35px;border:1px solid var(--line);background:#171713;color:#a89773;font-size:11px}.dicebox button:hover{border-color:var(--gold)}
+    @media(max-width:1050px){main{grid-template-columns:190px minmax(0,1fr)}.right{display:none}.story{height:500px}}@media(max-width:720px){.shell{padding:10px}.brand h1{font-size:17px}.brand small{font-size:8px}.sigil{width:38px;height:38px}header{height:62px}.top-actions .icon-btn:first-child{display:none}main{display:block;padding-top:10px}.left{display:grid;grid-template-columns:84px 1fr;gap:10px;margin-bottom:10px;padding:8px}.left .section-title,.left .level,.left .trait{display:none}.portrait{height:84px}.portrait:before{font-size:50px}.portrait:after{bottom:4px;font-size:8px}.bars{display:grid;align-content:center}.chapter-head{height:48px}.story{height:calc(100vh - 330px);min-height:310px;padding:16px}.suggestions{grid-template-columns:1fr}.suggestion:nth-child(3){display:none}.entry p{font-size:14px}.input-wrap{height:52px}}
+  </style>
+</head>
+<body>
+<div class="shell">
+<header>
+  <div class="brand"><div class="sigil">✦</div><div><h1>CRÓNICAS DE ELDORIA</h1><small>EL SUSURRO DEL VACÍO</small></div></div>
+  <div class="top-actions"><button class="icon-btn" id="newBtn" title="Nueva partida">↻</button><button class="icon-btn" title="Guardado">▣</button><button class="icon-btn" title="Opciones">⚙</button></div>
+</header>
+<main>
+  <aside class="left panel">
+    <h3 class="section-title">Personaje</h3><div class="portrait"></div><div class="level">NIVEL 3 · EXPLORADOR</div>
+    <div class="bars"><div class="stat-row"><span>Vitalidad</span><span id="hpText">24 / 24</span></div><div class="bar"><i id="hpBar" style="width:100%"></i></div><div class="stat-row"><span>Ingenio</span><span id="focusText">18 / 18</span></div><div class="bar xp"><i id="xpBar" style="width:72%"></i></div><div class="trait"><div class="trait-name"><span>Fuerza</span><span>12</span></div></div><div class="trait"><div class="trait-name"><span>Destreza</span><span>15</span></div></div><div class="trait"><div class="trait-name"><span>Sabiduría</span><span>14</span></div></div></div>
+  </aside>
+  <section class="center">
+    <div class="chapter-head"><h2>CAPÍTULO I — EL BOSQUE DE CINZAS</h2><span id="turns">Turno 1</span></div>
+    <div class="story" id="story">
+      <div class="entry dm"><div class="speaker">El Narrador</div><p>La noche se cierra sobre el Bosque de Cenizas. Las ramas, ennegrecidas por un fuego que no fue humano, dibujan dedos sobre la luna. En tu mano vibra el amuleto de la Reina: una estrella negra encerrada en plata.</p><p>Entonces escuchas el cuerno.</p><p>A lo lejos, tres notas graves atraviesan los árboles. Junto al sendero, una figura envuelta en un manto rojo observa tu llegada. Sostiene una lámpara cuya llama arde azul.</p></div>
+      <div class="roll"><span class="die">◈</span><span>Prólogo iniciado</span></div>
+    </div>
+    <div class="suggestions" id="suggestions"><button class="suggestion" data-action="Me acerco a la figura con cuidado y levanto una mano en señal de paz."><b>ACCIÓN</b>Aproximarme</button><button class="suggestion" data-action="Escondo el amuleto y pregunto qué hace aquí a esta hora."><b>INQUISIDOR</b>Preguntar primero</button><button class="suggestion" data-action="Sigo el sendero sin apartar la mirada de la figura."><b>CAUTELOSO</b>Seguir oculto</button></div>
+    <div class="input-wrap"><input id="actionInput" maxlength="180" placeholder="Escribe tu acción..." /><button class="send" id="sendBtn">➤</button></div>
+  </section>
+  <aside class="right panel">
+    <h3 class="section-title">Inventario</h3><div class="inventory"><div class="item"><div><i>⚔</i>Espada</div></div><div class="item"><div><i>◈</i>Amuleto</div></div><div class="item"><div><i>⌁</i>Poción ×2</div></div><div class="item"><div><i>◫</i>Mapa</div></div></div>
+    <h3 class="section-title" style="margin-top:24px">Misiones</h3><div class="quest"><b>La estrella perdida</b><p>Encuentra la Torre del Vigía antes del amanecer.</p></div>
+    <h3 class="section-title" style="margin-top:20px">Dados</h3><div class="dicebox"><button data-die="6">D6</button><button data-die="12">D12</button><button data-die="20">D20</button></div>
+  </aside>
+</main>
+</div>
+<script>
+const story=document.getElementById('story'),input=document.getElementById('actionInput'),suggestions=document.getElementById('suggestions');
+let turn=1,hp=24,focus=18,gameSeed=Math.random();
+function roll(d=20){return 1+Math.floor(Math.random()*d)}
+function addPlayer(text){story.insertAdjacentHTML('beforeend',`<div class="entry player"><div class="speaker">Elara · Tú</div><p>${escapeHTML(text)}</p></div>`)}
+function escapeHTML(s){return s.replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]))}
+function addNarration(text,die=null,label=''){
+  let rollHTML=die?`<div class="roll ${die>=15?'':'fail'}"><span class="die">◈</span><span>${label || 'Tirada'}: D${die.size} · resultado ${die.value}${die.value>=15?' · Éxito':' · Dificultad'}</span></div>`:'';
+  story.insertAdjacentHTML('beforeend',`<div class="entry dm"><div class="speaker">El Narrador</div><p>${text}</p></div>${rollHTML}`);story.scrollTo({top:story.scrollHeight,behavior:'smooth'})
+}
+function respond(action){
+  if(!action.trim())return; addPlayer(action);turn++;document.getElementById('turns').textContent=`Turno ${turn}`;
+  const a=action.toLowerCase();let d, text;
+  if(/atac|golp|espad|cort|apun/.test(a)){d={size:20,value:roll()};text=d.value>=11?'Desenfundas con velocidad. El golpe encuentra la sombra, no carne, y una máscara roja cae al barro. Bajo ella hay una joven, con marcas de plata en el rostro. «Si buscabas a la reina», susurra, «todavía hay tiempo de huir».':'Tu hoja corta el aire. La figura desaparece tras una cortina de ceniza, pero deja una llave ennegrecida entre sus huellas.'}
+  else if(/pregunt|habl|digo|llamo/.test(a)){d={size:20,value:roll()};text=d.value>=11?'La figura baja el capuchón. Una elfa exhausta te estudia con ojos dorados. «Soy Maelis. El Vigía lleva tres noches sin encender la torre», dice. «Y el cuerno significa que algo ya ha cruzado la niebla».':'Tu voz se pierde entre las ramas. Cuando vuelves a mirar, la llama azul ya no está, pero alguien ha marcado una flecha roja en el mapa que llevas.'}
+  else if(/ocult|escond|sigilo|sigo|rodea|sendero/.test(a)){d={size:20,value:roll()};text=d.value>=12?'Te fundes con las sombras y avanzas sin ser vista. La figura se aparta. Detrás de ella descubres el acceso a una senda antigua y sellada por estacas de hierro.':'Una rama cruje bajo tu pie. La figura alza la lámpara hacia ti. «No temas», murmura. «Pero deja que la noche te vea».'}
+  else if(/poci|cur|sano/.test(a)){hp=Math.min(24,hp+5);document.getElementById('hpText').textContent=`${hp} / 24`;document.getElementById('hpBar').style.width=(hp/24*100)+'%';d={size:20,value:roll()};text='Rompes el sello de la poción. Su calor recorre el cuerpo y devuelve a tus venas la fuerza de la luz. El aroma a hierba y tinta atraviesa el miedo.'}
+  else if(/hu|corre|huye/.test(a)){d={size:20,value:roll()};text=d.value>=10?'Escapas por el sendero antes de que la niebla pueda rodearte. El cuerno suena de nuevo, esta vez a tus espaldas.':'Al intentar huir, tus pasos se hunden en ceniza. La figura roja aparece ante ti sin prisa: «Tú no elegiste este camino, Elara. Pero también está escrito».'}
+  else{d={size:20,value:roll()};const outcomes=['El bosque responde a tu decisión con un silencio profundo. Frente a ti, la figura levanta la lámpara y revela una puerta tallada en el tronco de un árbol gigantesco.','Tu iniciativa cambia el peso del encuentro. La llama azul se vuelve roja un instante, y una voz antigua susurra tu nombre desde las raíces.','La noche toma nota de tu acción. La figura deja caer su capucha y te ofrece una ruta que no aparecía en el mapa.'];text=outcomes[Math.floor(Math.random()*outcomes.length)]}
+  setTimeout(()=>addNarration(text,d),300);input.value='';
+}
+sendBtn.onclick=()=>respond(input.value);input.addEventListener('keydown',e=>{if(e.key==='Enter')respond(input.value)});
+suggestions.onclick=e=>{const b=e.target.closest('[data-action]');if(b)respond(b.dataset.action)};
+document.querySelectorAll('[data-die]').forEach(b=>b.onclick=()=>{const size=+b.dataset.die,value=roll(size);addNarration(`Haces girar el dado sobre el cuervo grabado en la mesa.`,{size,value},`Tirada libre — D${size}`)});
+newBtn.onclick=()=>location.reload();
+</script>
+</body>
+</html>
